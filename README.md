@@ -1,4 +1,4 @@
-\# GlassBox Stylist
+# GlassBox Stylist
 
 
 
@@ -6,11 +6,11 @@ My personal project. Basically you sit in front of the webcam, it measures your 
 
 
 
-!\[demo](demo.gif)
+![demo](demo.gif)
 
 
 
-\## Why I made it different
+## Why I made it different
 
 
 
@@ -18,17 +18,17 @@ There are many face shape and glasses apps already. Most of them just tell you a
 
 
 
-\- the AI is not free to suggest anything, it can only pick from the frame list I gave for that shape
+- the AI is not free to suggest anything, it can only pick from the frame list I gave for that shape
 
-\- my own code checks the AI answer after, and shows pass or fail on the screen
+- my own code checks the AI answer after, and shows pass or fail on the screen
 
-\- I am showing the real accuracy (about 54% on 999 unseen photos), not saying it is perfect
+- I am showing the real accuracy (about 54% on 999 unseen photos), not saying it is perfect
 
-\- the face shape part is a small decision tree, so I can explain exactly why it picked a shape
+- the face shape part is a small decision tree, so I can explain exactly why it picked a shape
 
 
 
-\## How it works
+## How it works
 
 
 
@@ -36,17 +36,17 @@ There are many face shape and glasses apps already. Most of them just tell you a
 
 flowchart LR
 
-&#x20;   A\[webcam] --> B\[mediapipe face points]
+   A[webcam] --> B[mediapipe face points]
 
-&#x20;   B --> C\[5 ratios]
+   B --> C[5 ratios]
 
-&#x20;   C --> D\[decision tree - face shape]
+   C --> D[decision tree - face shape]
 
-&#x20;   D --> E\[allowed frames]
+   D --> E[allowed frames]
 
-&#x20;   E --> F\[gemini advice]
+   E --> F[gemini advice]
 
-&#x20;   F --> G\[self check]
+   F --> G[self check]
 
 ```
 
@@ -64,7 +64,7 @@ Press s and Gemini gives advice, but only from the frame list I kept for that sh
 
 
 
-\## Running it
+## Running it
 
 
 
@@ -72,13 +72,13 @@ Press s and Gemini gives advice, but only from the frame list I kept for that sh
 
 pip install -r requirements.txt
 
-python face\_points.py
+python face_points.py
 
 ```
 
 
 
-You need the face\_landmarker.task model from MediaPipe in the same folder, and GEMINI\_API\_KEY set as env variable. Key is not in the code.
+You need the face_landmarker.task model from MediaPipe in the same folder, and GEMINI_API_KEY set as env variable. Key is not in the code.
 
 
 
@@ -86,7 +86,7 @@ s = ask stylist, q = quit
 
 
 
-\## Tests
+## Tests
 
 
 
@@ -96,7 +96,7 @@ s = ask stylist, q = quit
 
 ```
 
-pytest test\_glassbox.py -v
+pytest test_glassbox.py -v
 
 ```
 
@@ -116,7 +116,7 @@ docker run glassbox
 
 
 
-\## Results
+## Results
 
 
 
@@ -124,25 +124,25 @@ Tested on 999 photos the tree never saw. My first version got about 29% right, d
 
 
 
-\## Problems right now
+## Problems right now
 
 
 
-\- only 5 shapes, no diamond or triangle yet
+- only 5 shapes, no diamond or triangle yet
 
-\- label keeps jumping between shapes sometimes
+- label keeps jumping between shapes sometimes
 
-\- gemini gives 503 (busy) sometimes, just press s again
-
-
-
-\## What I want to improve
+- gemini gives 503 (busy) sometimes, just press s again
 
 
 
-\- smooth the label over few frames so it stops jumping
+## What I want to improve
 
-\- more shapes and more labelled photos
 
-\- show the advice in the window itself, right now it only prints in terminal
+
+- smooth the label over few frames so it stops jumping
+
+- more shapes and more labelled photos
+
+- show the advice in the window itself, right now it only prints in terminal
 
